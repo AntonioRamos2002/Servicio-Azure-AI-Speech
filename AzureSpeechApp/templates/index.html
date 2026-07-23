@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Azure AI Speech</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <h1>Azure AI Speech</h1>
+
+        <p>Graba o sube un audio y obtén la transcripción al instante</p>
+
+    </header>
+
+    <section class="controls card">
+
+        <button id="recordBtn" class="btn-primary">
+            Grabar audio
+        </button>
+
+        <label class="uploadBtn btn-secondary">
+
+            Seleccionar archivo
+
+            <input
+                type="file"
+                id="audioFile"
+                accept=".wav,.mp3,.webm,.m4a,.ogg"
+                hidden>
+
+        </label>
+
+        <button id="copyBtn" class="btn-ghost" disabled>
+            Copiar texto
+        </button>
+
+    </section>
+
+    <p id="fileName" class="file-name"></p>
+
+    <section class="status card">
+
+        <div class="status-header">
+
+            <h3>Estado</h3>
+
+            <span id="statusBadge" class="badge badge-idle">Listo</span>
+
+        </div>
+
+        <p id="statusText">Esperando acción. Graba o selecciona un archivo de audio.</p>
+
+    </section>
+
+    <section class="transcription card">
+
+        <div class="section-header">
+
+            <h2>Transcripción</h2>
+
+            <span id="charCount" class="meta">0 caracteres</span>
+
+        </div>
+
+        <div id="transcriptionBox" class="empty">
+
+            Aquí aparecerá la transcripción del audio...
+
+        </div>
+
+    </section>
+
+    <section class="exports card">
+
+        <h2>Descargar</h2>
+
+        <p class="export-hint">Exporta la transcripción cuando esté lista.</p>
+
+        <div class="export-buttons">
+
+            <button id="pdfBtn" class="btn-export" disabled>
+                Descargar PDF
+            </button>
+
+            <button id="txtBtn" class="btn-export" disabled>
+                Descargar TXT
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

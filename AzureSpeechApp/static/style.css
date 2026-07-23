@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+.container {
+    width: min(920px, 92%);
+    margin: 0 auto;
+    padding: 32px 0 48px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+header p {
+    color: #94a3b8;
+    font-size: 1.05rem;
+}
+
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-top: 18px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button,
+.uploadBtn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.98rem;
+    font-weight: 600;
+    transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover:not(:disabled),
+.uploadBtn:hover {
+    transform: translateY(-1px);
+}
+
+button:disabled,
+.uploadBtn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.btn-primary.recording {
+    background: #dc2626;
+    animation: pulse 1.4s infinite;
+}
+
+.btn-secondary {
+    background: #0f766e;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #0d9488;
+}
+
+.btn-ghost {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background: #475569;
+}
+
+.file-name {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.92rem;
+    margin-top: 10px;
+    min-height: 1.2rem;
+}
+
+.status-header,
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.status h3,
+.transcription h2,
+.exports h2 {
+    font-size: 1.1rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.badge-idle {
+    background: #334155;
+    color: #cbd5e1;
+}
+
+.badge-loading {
+    background: #1d4ed8;
+    color: #dbeafe;
+}
+
+.badge-success {
+    background: #166534;
+    color: #dcfce7;
+}
+
+.badge-error {
+    background: #991b1b;
+    color: #fee2e2;
+}
+
+.badge-recording {
+    background: #9f1239;
+    color: #ffe4e6;
+}
+
+#statusText {
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+#transcriptionBox {
+    min-height: 180px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+#transcriptionBox.empty {
+    color: #64748b;
+    font-style: italic;
+}
+
+.meta,
+.export-hint {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.export-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.btn-export {
+    background: #7c3aed;
+    color: white;
+    min-width: 160px;
+}
+
+.btn-export:hover:not(:disabled) {
+    background: #6d28d9;
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    z-index: 1000;
+    max-width: 90%;
+    text-align: center;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+    }
+}
+
+@media (max-width: 640px) {
+    header h1 {
+        font-size: 1.9rem;
+    }
+
+    .controls,
+    .export-buttons {
+        flex-direction: column;
+    }
+
+    button,
+    .uploadBtn,
+    .btn-export {
+        width: 100%;
+    }
+}
